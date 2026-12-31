@@ -5,7 +5,7 @@ Landing de **Almavia, estética y salud integral**. Next.js 16 (App Router) + Ta
 ## Puesta en marcha
 
 ```bash
-cp .env.example .env.local   # completa APIMART_API_KEY y NEXT_PUBLIC_WHATSAPP_NUMBER
+# Crea .env.local a mano con NEXT_PUBLIC_WHATSAPP_NUMBER (y APIMART_API_KEY solo si vas a generar imágenes)
 pnpm install
 npm --prefix video install   # proyecto Remotion
 pnpm dev
