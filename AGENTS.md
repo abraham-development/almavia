@@ -18,6 +18,14 @@ Este archivo es el contexto persistente entre sesiones. Léelo al empezar.
 
 Al cerrar un cambio que deje una decisión, convención o corrección reutilizable, actualiza la sección que corresponda y añade una línea fechada en **Aprendizajes**. No registres ediciones triviales, ni secretos, ni el contenido de `.env.local`. El bloque `nextjs-agent-rules` de arriba lo reescribe `next dev`: no lo borres ni lo reescribas.
 
+## Reglas para agentes
+
+- Cada cambio va en su propia rama y termina en un PR.
+- Nunca subir a `main` ni fusionar sin el sí de Abraham: `main` publica solo en almavia.life.
+- Antes del PR, pasar `pnpm lint` y `pnpm build`.
+- No escribir claves ni datos personales.
+- Responder corto y en español.
+
 ## Stack
 
 - Next.js **16.3.6** (App Router, Turbopack) + React 19 + TypeScript estricto + Tailwind v4.
@@ -34,7 +42,7 @@ pnpm install
 pnpm dev          # http://localhost:3000  (carga .env.local)
 ```
 
-No hay plantilla versionada: `.env.example` se eliminó en `alma1.3`. `.env*` está en `.gitignore` (la excepción `!.env.example` sigue, pero el archivo no existe). Las variables locales van en `.env.local`, que no se commitea. El `README.md` todavía dice `cp .env.example .env.local`; esa instrucción ya no aplica.
+Hay plantilla versionada: copia `.env.example` a `.env.local` y completa las variables. `.env*` está en `.gitignore`; la excepción `!.env.example` permite versionar la plantilla. Las variables locales van en `.env.local`, que no se commitea. El `README.md` indica `cp .env.example .env.local`.
 
 | Variable | Uso |
 |---|---|
@@ -114,7 +122,7 @@ Si faltan `role` o `bio`, la tarjeta muestra «Equipo Almavia» y «Biografía p
 - Imágenes de contenido con `next/image`. Fondos del hero: el sujeto hacia la derecha y aire a la izquierda, para el texto.
 - Accesibilidad ya resuelta y hay que conservarla: `:focus-visible`, `prefers-reduced-motion`, anclas con `scroll-padding`, rail de redes solo desde `xl`.
 - `pnpm images` sin flags solo genera lo que falta; `--force` regenera; `--only=a,b` filtra. Hace falta `APIMART_API_KEY`.
-- No commitear `.env.local` ni recrear `.env.example` salvo que Abraham lo pida. No reescribir a mano `public/brand/`.
+- No commitear `.env.local`. `.env.example` sí se versiona, sin claves ni números reales. No reescribir a mano `public/brand/`.
 
 ## Contenido provisional
 
@@ -153,3 +161,4 @@ Hasta que Abraham pase los datos reales, no los trates como finales: horario lun
 - **2026-10-14** — Énfasis del hero en `text-aura-claro` (`#f2dcc6`, token nuevo): Aura Cálida se perdía sobre las paredes crema de las fotos (≈1,5:1). Degradado del hero más denso (`tierra-900` 85 % → 60 %) y sombra suave en el título: el peor punto del énfasis queda ≥3,2:1 en los tres slides de imagen. Aura sigue para detalles; sobre foto, `aura-claro`.
 - **2026-10-14** — En el video del hero, `hero-ritual` (piedras, frascos y bol: se leía como spa) se cambió por `hero-sueroterapia` (paciente recibiendo sueroterapia y enfermera ajustando el gotero). Para cambiar un fotograma: generar la imagen (`pnpm images --only=…`), editar `video/src/Root.tsx` y correr `pnpm video:render` (≈1,5 min, regenera mp4/webm/jpg de las dos orientaciones). Revisar el recorte vertical: el zoom del loop recorta más de lo que sugiere `object-position`.
 - **2026-10-14** — Video del hero sin imágenes de spa: se quitaron `hero-ritual` (piedras y bol, «las ollas») y `espacio` (recepción con sillón y jarrón). Loop actual: `hero-esencia` → `hero-sueroterapia` → `hero-diagnostico` (médica analizando la piel con un escáner y monitor). Abraham seguía viendo el video viejo por caché: de ahí `VIDEO_VERSION` como `?v=` en las fuentes del `<video>`.
+- **2026-12-31** — Abraham pidió volver a versionar `.env.example`. La plantilla documenta las cuatro variables sin valores reales; `.env.local` sigue fuera del repositorio.
