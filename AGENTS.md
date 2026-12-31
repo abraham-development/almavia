@@ -34,7 +34,7 @@ pnpm install
 pnpm dev          # http://localhost:3000  (carga .env.local)
 ```
 
-No hay plantilla versionada: `.env.example` se eliminó en `alma1.3`. `.env*` está en `.gitignore` (la excepción `!.env.example` sigue, pero el archivo no existe). Las variables locales van en `.env.local`, que no se commitea. El `README.md` todavía dice `cp .env.example .env.local`; esa instrucción ya no aplica.
+No hay plantilla versionada: `.env.example` se eliminó en `alma1.3`. `.env*` está en `.gitignore` (la excepción `!.env.example` sigue, pero el archivo no existe). Las variables locales van en `.env.local`, que no se commitea.
 
 | Variable | Uso |
 |---|---|
